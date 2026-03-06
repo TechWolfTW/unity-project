@@ -52,6 +52,12 @@ public class PlayerInputHandler : MonoBehaviour
 
         jumpAction.performed += context => JumpInput = true;
         jumpAction.canceled += context => JumpInput = false;
+
+        dashAction.performed += context => DashInput = true;
+        dashAction.canceled += context => DashInput = false;
+
+        slamAction.performed += context => SlamInput = true;
+        slamAction.canceled += context => SlamInput = false;
     }
 
     private void OnEnable()

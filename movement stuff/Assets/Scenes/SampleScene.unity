@@ -386,7 +386,7 @@ Rigidbody2D:
   m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &1286600889
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -521,6 +521,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 5
   jumpForce: 6
+  dashSpeed: 20
+  slamForce: 10
+  dashDuration: 0.2
+  dashCooldown: 0.6
 --- !u!1 &1698712597
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +558,8 @@ MonoBehaviour:
   actionMapName: Player
   move: Move
   jump: Jump
+  dash: Dash
+  slam: Slam
 --- !u!4 &1698712599
 Transform:
   m_ObjectHideFlags: 0
