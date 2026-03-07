@@ -42,6 +42,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log($"MoveInput.x: {playerInputHandler.MoveInput.x}");
+
         horizontalInput = playerInputHandler.MoveInput.x;
 
         if (playerInputHandler.DashInput && dashCooldownRemaining <= 0 && !isDashing)
@@ -93,14 +95,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void FlipSprite()
     {
-        if (playerInputHandler.MoveInput.x > 0.1f) {
-            faceDirection = 1;
-        } else if (playerInputHandler.MoveInput.x < -0.01f)
+        if (playerInputHandler.MoveInput.x > 0.1f)
         {
+            transform.localScale = new Vector3(1f, 1f, 1f);
+            faceDirection = 1;
+        }
+        else if (playerInputHandler.MoveInput.x < -0.1f)
+        {
+            transform.localScale = new Vector3(-1f, 1f, 1f);
             faceDirection = -1;
         }
-
-        transform.localScale = new Vector3(faceDirection, 1, 1);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
