@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.TextCore;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -13,10 +14,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 0.6f;
 
+    private Animator animator;
+    private SpriteRenderer sprite;
+
     private float dashTimeRemaining;
     private float dashCooldownRemaining;
     private bool isDashing;
     private int dashDirection = 1;
+    private float faceDirection = 1;
 
     private Rigidbody2D rb;
     private PlayerInputHandler playerInputHandler;
@@ -26,6 +31,8 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        sprite = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -55,6 +62,9 @@ public class PlayerMovement : MonoBehaviour
                 StopDash();
             }
         }
+
+        FlipSprite();
+        animator.SetFloat("Speed", Mathf.Abs(playerInputHandler.MoveInput.x));
     }
 
     private void FixedUpdate()
@@ -77,6 +87,20 @@ public class PlayerMovement : MonoBehaviour
         {
             ApplySlam();
         }
+
+
+    }
+
+    private void FlipSprite()
+    {
+        if (playerInputHandler.MoveInput.x > 0.1f) {
+            faceDirection = 1;
+        } else if (playerInputHandler.MoveInput.x < -0.01f)
+        {
+            faceDirection = -1;
+        }
+
+        transform.localScale = new Vector3(faceDirection, 1, 1);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
